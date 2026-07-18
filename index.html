@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Filter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+</head>
+
+<body>
+
+  <nav class="nav_bar">
+    <div class="icon">
+      <p>Recipe Filter</p>
+    </div>
+
+    <form class="search_bar" id="searchForm">
+      <input type="search" id="searchInput" placeholder="Search for recipe" name="search">
+      <button type="submit" name="search_button"><i class="fa fa-search"></i></button>
+    </form>
+
+    <div class="nav_links">
+      <ul>
+        <li onclick="">Home</li>
+        <li onclick="">Favorites</li>
+        <li onclick="">Meal</li>
+      </ul>
+    </div>
+
+    <div class="nav_right">
+      <button class="theme_toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+        <i class="ti ti-moon"></i>
+        <i class="ti ti-sun"></i>
+      </button>
+
+      <div class="profile_avatar" aria-label="User profile">
+        <i class="ti ti-user"></i>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="recipe_filter">
+      <ul>
+        <li>
+          <select class="category" id="filterMealType">
+            <option value="">Meal Type</option>
+          </select>
+        </li>
+        <li>
+          <select class="category" id="filterCuisine">
+            <option value="">Cuisine</option>
+          </select>
+        </li>
+        <li>
+          <select class="category" id="filterMainIngredient">
+            <option value="">Main Ingredient</option>
+          </select>
+        </li>
+        <li>
+          <select class="category" id="filterDietType">
+            <option value="">Diet Type</option>
+          </select>
+        </li>
+        <li>
+          <button type="button" class="clear_filters_btn" id="clearFiltersBtn">Clear Filters</button>
+        </li>
+      </ul>
+      <p class="results_count" id="resultsCount"></p>
+    </div>
+
+    <div class="recipe_container" id="recipeContainer">
+      <!-- Recipe cards are rendered here dynamically by script.js -->
+    </div>
+  </main>
+
+  <div class="modal_overlay" id="recipeModal">
+    <div class="modal_card">
+      <button class="modal_close" id="modalClose" aria-label="Close">
+        <i class="ti ti-x"></i>
+      </button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal_body">
+        <span class="recipe_category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <div class="modal_meta">
+          <span><i class="ti ti-clock"></i> <span id="modalCookTime"></span> min</span>
+          <span><i class="ti ti-star-filled"></i> <span id="modalRating"></span></span>
+          <span><i class="ti ti-world"></i> <span id="modalCuisine"></span></span>
+          <span><i class="ti ti-users"></i> <span id="modalServings"></span> servings</span>
+        </div>
+        <div class="modal_tags">
+          <span class="modal_tag" id="modalMealType"></span>
+          <span class="modal_tag" id="modalDietType"></span>
+          <span class="modal_tag" id="modalIngredient"></span>
+        </div>
+
+        <div class="modal_section">
+          <h3>Ingredients</h3>
+          <ul id="modalIngredientsList" class="modal_ingredients_list"></ul>
+        </div>
+
+        <div class="modal_section">
+          <h3>Instructions</h3>
+          <ol id="modalStepsList" class="modal_steps_list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="logo-row">
+            <i class="ti ti-chef-hat"></i>
+            <span>Recipe<br> Filter</span>
+          </div>
+          <p>Find recipes that fit your taste.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="ti ti-brand-pinterest"></i></a>
+            <a href="#" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">All recipes</a></li>
+            <li><a href="#">Popular this week</a></li>
+            <li><a href="#">Cuisines</a></li>
+            <li><a href="#">Diet categories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Submit a recipe</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter">
+          <h4>Get weekly recipe ideas</h4>
+          <form class="newsletter-form" onsubmit="return false;">
+            <input type="email" placeholder="name@email.com" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span class="copyright">© 2026 RecipeApp. All rights reserved.</span>
+        <div class="legal-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
