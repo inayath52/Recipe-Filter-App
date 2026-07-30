@@ -33,7 +33,7 @@ No build step or dependencies required.
 
 1. Clone the repo
 ```bash
-   git clone https://github.com/your-username/recipe-filter.git
+   git clone https://github.com/inayath52/Recipe-Filter-App
 ```
 2. Open `index.html` directly in your browser, or serve it locally:
 ```bash
